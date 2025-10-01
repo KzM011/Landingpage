@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Portfólio - Seu Nome</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0f0f1a; color: #fff; line-height: 1.6; }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff; padding: 60px 20px; text-align: center;
+    }
+    header h1 { font-size: 3rem; }
+    header p { font-size: 1.2rem; color: #aaa; }
+    nav { margin-top: 20px; }
+    nav a { margin: 0 10px; color: #00ffcc; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+
+    section { padding: 60px 10%; }
+    section:nth-child(even) { background: #111; }
+
+    h2 { margin-bottom: 20px; color: #00ffcc; }
+
+    .skills { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .skill {
+      background: #1f1f2e; padding: 20px; border-radius: 8px; flex: 1 1 150px;
+      text-align: center; transition: transform 0.3s;
+    }
+    .skill:hover { transform: scale(1.05); background: #00ffcc; color: #000; }
+
+    .btn {
+      display: inline-block; margin-top: 20px; padding: 12px 25px;
+      background: #00ffcc; color: #000; text-decoration: none;
+      border-radius: 5px; font-weight: bold; transition: 0.3s;
+    }
+    .btn:hover { background: #00cca3; }
+
+    footer {
+      background: #0d0d0d; color: #aaa; text-align: center; padding: 20px;
+    }
+    footer a { color: #00ffcc; margin: 0 5px; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Olá, eu sou <span id="typing"></span></h1>
+    <p>Desenvolvedor Front-end | Back-end </p>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#contato" class="btn">Fale Comigo</a>
+  </header>
+
+  <section id="sobre">
+    <h2>Sobre Mim</h2>
+    <p>
+      Sou um profissional com nível intermediário em JavaScript e programação em geral, 
+    sempre buscando aprimorar minhas habilidades técnicas e explorar novas tecnologias.  
+    Tenho facilidade em aprender e adapto-me bem a diferentes desafios no desenvolvimento web.  
+    Gosto de transformar ideias em soluções práticas e criativas, mantendo o foco em usabilidade e eficiência.
+    </p>
+  </section>
+
+  <section id="habilidades">
+  <h2>Minhas Habilidades</h2>
+  <div class="skills">
+    <div class="skill" onclick="showSkill('HTML5', 'Intermediário - Boa prática em marcação semântica e acessibilidade.')">HTML5</div>
+    <div class="skill" onclick="showSkill('CSS3', 'Intermediário - Experiência em responsividade, Flexbox e Grid.')">CSS3</div>
+    <div class="skill" onclick="showSkill('JavaScript', 'Intermediário - Manipulação do DOM, eventos e lógica de programação.')">JavaScript</div>
+    <div class="skill" onclick="showSkill('React', 'Intermediário - Criação de componentes, hooks e integração com APIs.')">React</div>
+    <div class="skill" onclick="showSkill('Node.js', 'Intermediário - Desenvolvimento de APIs REST e manipulação de banco de dados.')">Node.js</div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3 id="skill-title"></h3>
+    <p id="skill-info"></p>
+  </div>
+</div>
+
+<style>
+/* Modal */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 1000; 
+  left: 0; top: 0; width: 100%; height: 100%; 
+  background: rgba(0,0,0,0.7);
+  animation: fadeIn 0.4s;
+}
+.modal-content {
+  background: #1f1f2e; 
+  margin: 15% auto; 
+  padding: 20px; 
+  border-radius: 10px;
+  width: 80%; max-width: 400px;
+  color: #fff;
+  text-align: center;
+  transform: scale(0.8);
+  animation: zoomIn 0.4s forwards;
+}
+.close {
+  float: right; 
+  font-size: 24px; 
+  cursor: pointer;
+  color: #00ffcc;
+}
+
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+@keyframes zoomIn { from {transform: scale(0.8);} to {transform: scale(1);} }
+</style>
+
+<script>
+function showSkill(title, info) {
+  document.getElementById("skill-title").textContent = title;
+  document.getElementById("skill-info").textContent = info;
+  document.getElementById("modal").style.display = "block";
+}
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+window.onclick = function(event) {
+  if (event.target == document.getElementById("modal")) {
+    closeModal();
+  }
+}
+</script>
+
+
+ <section id="contato">
+  <h2>Contato</h2>
+  <p>📧 gabriel.tonietto@etec.sp.gov.br</p>
+  <p>
+    <a href="https://www.instagram.com/gab_tonietto/" target="_blank">
+      <i class="fab fa-instagram"></i> Instagram
+    </a> | 
+    <a href="https://github.com/gabtonietto" target="_blank">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+  </p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Gabriel Tonietto | Todos os direitos reservados</p>
+</footer>
+
+
+  <script>
+    const text = ["Gabriel Tonietto", "Desenvolvedor", "Freelancer", "Criador de Soluções"];
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+    
+    (function type(){
+      if(count === text.length){ count = 0; }
+      currentText = text[count];
+      letter = currentText.slice(0, ++index);
+
+      document.getElementById("typing").textContent = letter;
+      if(letter.length === currentText.length){
+        count++;
+        index = 0;
+        setTimeout(type, 1000);
+      } else {
+        setTimeout(type, 120);
+      }
+    }());
+  </script>
+</body>
+</html>
